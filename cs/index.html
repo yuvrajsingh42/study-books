@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>CS Quest</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<template id="t-home"><main>
+  <section class="hello">
+    <div>
+      <h1>Run the village bank. Learn computer science.</h1>
+      <p>Sundarpur Village Cooperative Bank is growing fast, and you are its new IT officer. Every problem at the bank teaches you one topic for your exams.</p>
+      <p id="start"></p>
+    </div>
+    <div class="passbook" id="passbook" aria-label="Your progress"></div>
+  </section>
+  <section id="due" aria-live="polite"></section>
+  <section>
+    <h2>Map of the bank</h2>
+    <p>Each room is one chapter. Tap a room to see its lessons.</p>
+    <div class="map" id="map"></div>
+  </section>
+  <section id="rooms" tabindex="-1"></section>
+  <section class="backup">
+    <h2>Keep your progress safe</h2>
+    <p>Your progress is saved only in this browser. It does not move to your other devices by itself. To move it, copy the backup text here and paste it on the other device.</p>
+    <div class="row"><button type="button" id="export">Save a backup file</button><label class="btn" for="import">Open a backup file</label><input type="file" id="import" accept=".json,application/json"></div>
+    <p id="backup-msg" role="status"></p>
+  </section>
+</main></template>
+<template id="t-34" data-crumb="1.34 Page Replacement" data-class=""><main class="lesson">
+<header class="lesson-head">
+  <p class="where">Chapter 1, Operating Systems. Lesson 34</p>
+  <h1>Page Replacement</h1>
+  <p class="facts"><span>About 10 minutes for steps 1 to 10</span><span class="key">Important topic</span><span>UGC NET, NABARD, ASRB</span></p>
+</header>
+<nav class="steps" aria-label="Lesson steps"></nav>
+
+<section class="step" data-nav="Puzzle">
+  <h2>A small desk and a long queue</h2>
+  <p>You run the computers of Sundarpur Village Cooperative Bank. At the counter, Meena has a desk with only <strong>three trays</strong>. Each tray holds one customer file. All other files stay in the store room, a slow walk away.</p>
+  <p>The trays hold files 7, 0 and 1. A customer now wants <strong>file 2</strong>. One file must go back. Which one would you send? Tap it.</p>
+  <div data-widget="deskPuzzle"></div>
+</section>
+
+<section class="step" data-nav="Story">
+  <h2>Your computer has the same problem</h2>
+  <p>RAM is the small, fast desk. The disk is the big, slow store room. A program is cut into equal pieces called pages, like files. Serve two customers and watch.</p>
+  <div data-widget="scene" class="scene"></div>
+  <dl class="terms">
+    <div><dt>Page <span lang="hi">(पेज: प्रोग्राम का बराबर आकार का टुकड़ा)</span></dt><dd>One file</dd></div>
+    <div><dt>Frame <span lang="hi">(फ़्रेम: RAM में एक पेज रखने की जगह)</span></dt><dd>One tray</dd></div>
+    <div><dt>Page fault <span lang="hi">(पेज फ़ॉल्ट: ज़रूरी पेज RAM में नहीं मिला)</span></dt><dd>The file is not on the desk</dd></div>
+    <div><dt>Page hit <span lang="hi">(पेज हिट: पेज RAM में मिल गया)</span></dt><dd>The file is already on the desk</dd></div>
+  </dl>
+</section>
+
+<section class="step" data-nav="Meaning">
+  <h2>What it means, in two lines</h2>
+  <p class="meaning">When a needed page is not in RAM and every frame is full, the operating system must remove one page.<br><strong>Page replacement</strong> <span lang="hi">(पेज बदलना)</span> is the rule that decides which page leaves.</p>
+  <p>The page that leaves is called the <strong>victim</strong> <span lang="hi">(हटाया जाने वाला पेज)</span>. A good rule causes few faults. Here are three rules:</p>
+  <div class="rules">
+    <div><h3>FIFO</h3><p>Remove the page that <strong>arrived first</strong>.</p><svg viewBox="0 0 120 40" role="img" aria-label="Arrow to the first in line"><path class="s-line" d="M10 28H110"/><circle class="s-pick" cx="18" cy="28" r="8"/><circle class="s-dot" cx="60" cy="28" r="6"/><circle class="s-dot" cx="100" cy="28" r="6"/><path class="s-arrow" d="M18 2v13m-4 -5l4 5 4 -5"/></svg></div>
+    <div><h3>LRU</h3><p>Look <strong>left</strong>. Remove the page unused for the longest time.</p><svg viewBox="0 0 120 40" role="img" aria-label="Arrow pointing left, into the past"><path class="s-line" d="M10 28H110"/><circle class="s-pick" cx="18" cy="28" r="8"/><path class="s-arrow" d="M104 10H34m6 -5l-6 5 6 5"/><circle class="s-now" cx="104" cy="28" r="6"/></svg></div>
+    <div><h3>Optimal</h3><p>Look <strong>right</strong>. Remove the page needed furthest in the future.</p><svg viewBox="0 0 120 40" role="img" aria-label="Arrow pointing right, into the future"><path class="s-line" d="M10 28H110"/><circle class="s-pick" cx="102" cy="28" r="8"/><path class="s-arrow" d="M16 10H86m-6 -5l6 5 -6 5"/><circle class="s-now" cx="16" cy="28" r="6"/></svg></div>
+  </div>
+</section>
+
+<section class="step" data-nav="Play">
+  <h2>Run the desk yourself</h2>
+  <p>Pick a rule and tap <strong>Next step</strong>. Then try <strong>I choose</strong>: you decide who leaves. Can you match the best possible score?</p>
+  <div data-widget="pagingSim" class="panel"></div>
+</section>
+
+<section class="step" data-nav="Solved example">
+  <h2>Solve one together, step by step</h2>
+  <p>Requests: <strong>5 2 5 1 5 4 5 2 3 1</strong>. Three frames, all empty. You answer each step. I explain it. Do FIFO first, then LRU, then Optimal.</p>
+  <div data-widget="coach" data-refs="5 2 5 1 5 4 5 2 3 1" data-frames="3" class="panel"></div>
+  <p>Watch file 5. It is used again and again. FIFO still throws it out, because it came first. LRU keeps it.</p>
+</section>
+
+<section class="step" data-nav="Memory trick">
+  <h2>Left, right, or first in line</h2>
+  <svg class="trick" viewBox="0 0 340 120" role="img" aria-label="On a line of requests, LRU looks left from now, Optimal looks right from now, FIFO looks at the arrival order.">
+    <line class="s-line" x1="10" x2="330" y1="66" y2="66"/><circle class="s-now" cx="170" cy="66" r="9"/><text x="170" y="96" text-anchor="middle">now</text>
+    <path class="s-arrow" d="M150 46H40m8 -6l-8 6 8 6"/><text x="95" y="34" text-anchor="middle"><tspan font-weight="700">L</tspan>RU looks <tspan font-weight="700">L</tspan>eft</text>
+    <path class="s-arrow" d="M190 46H300m-8 -6l8 6 -8 6"/><text x="245" y="34" text-anchor="middle">Optimal looks right</text>
+    <text x="10" y="114">FIFO: only the arrival order</text>
+  </svg>
+  <h3>When the trick fails</h3>
+  <ul>
+    <li><strong>LRU:</strong> look left for the <em>last use</em> only. Do not count how many times a page was used.</li>
+    <li><strong>FIFO:</strong> a hit does not move a page to the back of the line.</li>
+    <li><strong>Optimal:</strong> two pages may never be needed again. Remove either one. The number of faults stays the same.</li>
+  </ul>
+</section>
+
+<section class="step" data-nav="Don't confuse">
+  <h2>Pairs that look the same</h2>
+  <div class="scroll" tabindex="0" role="region" aria-label="Comparison table"><table class="compare">
+    <thead><tr><th scope="col">This</th><th scope="col">Not this</th><th scope="col">How to tell</th></tr></thead>
+    <tbody>
+      <tr><td><strong>LRU</strong><br>Least <em>Recently</em> Used</td><td><strong>LFU</strong><br>Least <em>Frequently</em> Used</td><td>LRU asks "when was the last use?" LFU asks "how many uses?"</td></tr>
+      <tr><td><strong>FIFO</strong></td><td><strong>LRU</strong></td><td>FIFO: arrival time. LRU: last use. A hit matters only for LRU.</td></tr>
+      <tr><td><strong>Page fault</strong></td><td><strong>Page replacement</strong></td><td>Loading into an empty frame is a fault, but not a replacement.</td></tr>
+      <tr><td><strong>Page</strong></td><td><strong>Frame</strong></td><td>The page is the file. The frame is the tray.</td></tr>
+    </tbody></table></div>
+</section>
+
+<section class="step" data-nav="Exam trap">
+  <h2>Where marks are lost</h2>
+  <div class="trap"><p><strong>The first loads count.</strong> With 3 empty frames, the first 3 different pages are 3 faults. Many students start counting only when the desk is full.</p>
+  <p class="formula">Replacements = Faults &minus; frames that were empty and got filled</p></div>
+  <p>Now slow down. In each question, tap the one word that changes the answer.</p>
+  <div data-widget="trapWords" data-items="NOT|Which of these is NOT a page replacement method?|You must look for the wrong one, not the first familiar name.
+replacements|How many page replacements happen with four empty frames?|It is not asking for faults. Subtract the frames that were filled at the start.
+ALWAYS|Which method ALWAYS gives the fewest page faults?|Only Optimal is never beaten. LRU is often good, but not always the best."></div>
+</section>
+
+<section class="step" data-nav="5 questions">
+  <h2>Five questions, easy to exam level</h2>
+  <p>Take your time. A wrong answer gives you an explanation and a similar question.</p>
+  <div data-widget="quiz" data-ids="1.34.1 1.34.2 1.34.3 1.34.4 1.34.5"></div>
+</section>
+
+<section class="step" data-nav="Summary">
+  <h2>Three lines to remember</h2>
+  <ol class="three">
+    <li>A page fault means the page is not in RAM. If all frames are full, one page must leave.</li>
+    <li>FIFO removes the first to arrive, LRU looks left, Optimal looks right.</li>
+    <li>The first loads are faults too. Read whether the question wants faults, hits or replacements.</li>
+  </ol>
+  <button id="finish" class="primary" type="button">Finish this lesson</button>
+</section>
+
+<section class="step" data-nav="More practice" data-extra="1">
+  <h2>More practice for an important topic</h2>
+  <p>Make a new sum as many times as you like. The book solves it and shows the full table.</p>
+  <div data-widget="pagingDrill" class="panel"></div>
+  <h3>Five more exam-style questions</h3>
+  <p>Some of these need the Reference pages. Read them first if you get stuck.</p>
+  <div data-widget="quiz" data-ids="1.34.6 1.34.7 1.34.8 1.34.9 1.34.10"></div>
+</section>
+
+<section class="step reference" data-nav="Reference" data-extra="1">
+  <h2>Reference: the full topic</h2>
+  <p>This part works like a normal textbook. You do not need it on the first day. Use it for revision and for descriptive answers.</p>
+  <ol class="toc">
+    <li><a href="#r1">What happens at a page fault</a></li><li><a href="#r2">The three methods, step by step</a></li><li><a href="#r3">The standard example, fully solved</a></li><li><a href="#r4">How a real system does LRU</a></li><li><a href="#r5">Second chance (clock)</a></li><li><a href="#r6">Other methods</a></li><li><a href="#r7">The cost of a page fault</a></li><li><a href="#r8">Facts for MCQs</a></li>
+  </ol>
+
+  <h3 id="r1">1. What happens at a page fault</h3>
+  <p>Not every page of a program is in RAM. The <strong>page table</strong> <span lang="hi">(पेज टेबल: कौन सा पेज कहाँ है, इसकी सूची)</span> has a <strong>valid bit</strong> for each page. Bit 1 means "in RAM". Bit 0 means "not in RAM", or "not part of this program".</p>
+  <ol>
+    <li>The program asks for a page. The hardware finds valid bit 0 and calls the operating system. This call is a <strong>trap</strong>.</li>
+    <li>The operating system checks the request. If it is not legal, the program is stopped.</li>
+    <li>It finds the page on the disk.</li>
+    <li>It looks for a free frame. If there is one, it uses it. If not, it picks a victim.</li>
+    <li>If the victim was changed, it is written to the disk. Its valid bit becomes 0.</li>
+    <li>The needed page is read from the disk into the frame.</li>
+    <li>The page table is updated. The valid bit becomes 1.</li>
+    <li>The instruction that stopped is started again.</li>
+  </ol>
+  <p><strong>Modify bit</strong> or dirty bit <span lang="hi">(लोड होने के बाद पेज बदला या नहीं)</span>: if it is 0, the disk already has a correct copy. Step 5 needs no writing. This cuts the transfers from two to one.</p>
+  <p>The list of pages a program asks for, in order, is its <strong>reference string</strong> <span lang="hi">(पेज माँगने का क्रम)</span>.</p>
+
+  <h3 id="r2">2. The three methods, step by step</h3>
+  <p>For each page in the reference string:</p>
+  <ol>
+    <li>If the page is in a frame, it is a hit. Go to the next page.</li>
+    <li>If not, add 1 to the faults.</li>
+    <li>If a frame is empty, put the page there.</li>
+    <li>If no frame is empty, pick the victim with the rule below, and put the new page in its place.</li>
+  </ol>
+  <div class="scroll" tabindex="0" role="region" aria-label="Three methods compared"><table class="compare">
+    <thead><tr><th scope="col"></th><th scope="col">FIFO</th><th scope="col">LRU</th><th scope="col">Optimal</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Victim</th><td>Loaded earliest</td><td>Last use is oldest</td><td>Next use is furthest, or never</td></tr>
+      <tr><th scope="row">Looks at</th><td>Arrival order</td><td>Past use</td><td>Future use</td></tr>
+      <tr><th scope="row">Needs</th><td>A simple queue</td><td>A record of every use</td><td>The future requests</td></tr>
+      <tr><th scope="row">Good side</th><td>Easy and cheap</td><td>Usually close to Optimal</td><td>Fewest faults possible</td></tr>
+      <tr><th scope="row">Weak side</th><td>May remove a busy page</td><td>Costly without hardware help</td><td>Cannot be built for normal use</td></tr>
+      <tr><th scope="row">More frames can give more faults?</th><td>Yes (Belady's anomaly)</td><td>No</td><td>No</td></tr>
+    </tbody></table></div>
+  <p><strong>Why LRU usually works:</strong> programs tend to use the same pages again within a short time. This is called <strong>locality of reference</strong> <span lang="hi">(आस-पास के या वही पेज बार-बार इस्तेमाल होना)</span>. So the recent past is a fair guess of the near future.</p>
+
+  <h3 id="r3">3. The standard example, fully solved</h3>
+  <p>Requests: 7 0 1 2 0 3 0 4 2 3 0 3 2 1 2 0 1 7 0 1. Three frames, all empty. The coloured cell is the page just loaded. F means fault.</p>
+  <h4>FIFO</h4><div data-widget="solution" data-algo="FIFO" data-frames="3" data-refs="7 0 1 2 0 3 0 4 2 3 0 3 2 1 2 0 1 7 0 1"></div>
+  <h4>LRU</h4><div data-widget="solution" data-algo="LRU" data-frames="3" data-refs="7 0 1 2 0 3 0 4 2 3 0 3 2 1 2 0 1 7 0 1"></div>
+  <h4>Optimal</h4><div data-widget="solution" data-algo="OPT" data-frames="3" data-refs="7 0 1 2 0 3 0 4 2 3 0 3 2 1 2 0 1 7 0 1"></div>
+  <p>Hit ratio = hits &divide; requests. Fault ratio = faults &divide; requests. For LRU here: 8 &divide; 20 = 0.40 and 12 &divide; 20 = 0.60. They always add up to 1.</p>
+
+  <h3 id="r4">4. How a real system does LRU</h3>
+  <ul>
+    <li><strong>Counter:</strong> a clock value goes up at every memory access. Each page stores the value of its last use. The victim has the smallest value, so the system must search for it.</li>
+    <li><strong>Stack:</strong> keep page numbers in a linked list. A used page moves to the top. The victim is at the bottom, so no search is needed.</li>
+  </ul>
+  <p>Both must be updated at every memory access. Without special hardware this is too slow. So real systems use cheaper methods that come close to LRU. They use a <strong>reference bit</strong>, which the hardware sets to 1 when a page is used.</p>
+  <p><strong>Additional reference bits:</strong> at regular times, the system shifts each page's reference bit into an 8-bit record. The page with the smallest record is treated as least recently used. For example, 11000100 was used more recently than 01110111.</p>
+
+  <h3 id="r5">5. Second chance (clock)</h3>
+  <p>It is FIFO with kindness. Pages sit in a circle, and a hand points to the oldest one.</p>
+  <ol>
+    <li>If the page at the hand has reference bit 1, set the bit to 0 and move on. It gets a second chance.</li>
+    <li>If the bit is 0, this page is the victim. Put the new page there and move the hand one step.</li>
+  </ol>
+  <p>If every bit is 1, the hand goes all the way round and removes the first page. Then it behaves like FIFO. In the table, a dot means the bit is 1.</p>
+  <div data-widget="solution" data-algo="CLOCK" data-frames="3" data-refs="5 2 5 1 5 4 5 2 3 1"></div>
+  <p class="note"><strong>Books differ.</strong> Here a newly loaded page starts with bit 1, because it is used at once. Some questions start it at 0, and the count can change. Follow the question if it tells you the starting bit.</p>
+  <p><strong>Enhanced second chance</strong> uses two bits: (reference, modify). It prefers the lowest class:</p>
+  <div class="scroll" tabindex="0" role="region" aria-label="Four classes"><table class="compare">
+    <thead><tr><th scope="col">Bits</th><th scope="col">Meaning</th><th scope="col">As a victim</th></tr></thead>
+    <tbody><tr><td>(0, 0)</td><td>Not used recently, not changed</td><td>Best</td></tr><tr><td>(0, 1)</td><td>Not used recently, changed</td><td>Needs a write first</td></tr><tr><td>(1, 0)</td><td>Used recently, not changed</td><td>May be needed soon</td></tr><tr><td>(1, 1)</td><td>Used recently, changed</td><td>Worst</td></tr></tbody></table></div>
+
+  <h3 id="r6">6. Other methods</h3>
+  <ul>
+    <li><strong>LFU</strong> (Least Frequently Used): removes the page with the smallest use count. Problem: a page used a lot long ago can stay too long.</li>
+    <li><strong>MFU</strong> (Most Frequently Used): removes the page with the largest count. The idea is that a page with a small count has only just come in.</li>
+    <li><strong>Page buffering:</strong> the system keeps a few frames free. The new page goes in at once, and the victim is written out later.</li>
+  </ul>
+  <p><strong>Local or global?</strong> With <em>local</em> replacement, a program can remove only its own pages. With <em>global</em> replacement, it can take a frame from another program. You will study this in the lesson on frame allocation.</p>
+
+  <h3 id="r7">7. The cost of a page fault</h3>
+  <p class="formula">Effective access time = (1 &minus; p) &times; m + p &times; f</p>
+  <p>p = fault rate, from 0 to 1. m = time of an access without a fault. f = full time of an access with a fault.</p>
+  <p><strong>Example.</strong> m = 100 ns, f = 5 ms, one fault in 2,000 accesses.</p>
+  <ol>
+    <li>Use one unit: 5 ms = 5,000,000 ns.</li>
+    <li>p = 1 &divide; 2,000 = 0.0005, so 1 &minus; p = 0.9995.</li>
+    <li>Normal part: 0.9995 &times; 100 = 99.95 ns.</li>
+    <li>Fault part: 0.0005 &times; 5,000,000 = 2,500 ns.</li>
+    <li>Total: 2,599.95 ns, about 2.6 microseconds.</li>
+  </ol>
+  <p>Without faults it was 100 ns. So one fault in 2,000 makes memory about 26 times slower. This is why a good replacement method matters.</p>
+  <p class="note"><strong>Read the question.</strong> If f does not already include the memory access, add m to the fault part.</p>
+
+  <h3 id="r8">8. Facts for MCQs</h3>
+  <ul>
+    <li>Optimal gives the fewest faults for a fixed number of frames. It is used as a yardstick.</li>
+    <li>If the number of frames is at least the number of different pages, every method gives the same number of faults: one per different page.</li>
+    <li>LRU and Optimal are <strong>stack algorithms</strong>. The pages held with n frames are also held with n + 1 frames. So more frames never give more faults.</li>
+    <li>FIFO is not a stack algorithm. For 1 2 3 4 1 2 5 1 2 3 4 5 it gives 9 faults with 3 frames and 10 faults with 4 frames.</li>
+    <li>With one frame, all methods give the same faults, because there is only one possible victim.</li>
+  </ul>
+  <p>For wider reading, see the virtual memory chapters in <cite>Operating System Concepts</cite> (Silberschatz, Galvin and Gagne) and the memory management chapter in <cite>Modern Operating Systems</cite> (Tanenbaum and Bos). The wording and the bank examples here are our own.</p>
+</section>
+</main></template>
+<script src="js/store.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/quiz.js"></script>
+<script src="data/chapters.js"></script>
+<script src="js/lesson.js"></script>
+<script src="js/widgets.js"></script>
+<script src="simulators/paging-logic.js"></script>
+<script src="simulators/os-logic.js"></script>
+<script src="simulators/paging-ui.js"></script>
+<script src="simulators/os-ui.js"></script>
+<script src="js/book.js"></script>
+<script src="data/ch01-34.js"></script>
+<script src="js/home.js"></script>
+<script src="js/end.js"></script>
+<script src="js/router.js"></script>
+</body>
+</html>
