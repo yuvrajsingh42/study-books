@@ -34,4 +34,25 @@
   V.sine = function (f, amp, ph) { var d = ''; for (var i = 0; i <= 150; i++) d += (i ? 'L' : 'M') + (20 + i * 2) + ' ' + (60 - 48 * amp * Math.sin(2 * Math.PI * f * i / 150 + ph * Math.PI / 180)).toFixed(1); return V.svg(120, 'Wave with ' + f + ' cycles in one second', '<line class="s-grid" x1="20" y1="60" x2="320" y2="60"/><path class="s-wave" d="' + d + '"/>'); };
   /* Cells with colours: groups of bits. parts: [[text, class]] */
   V.cells = function (s, cls) { return '<div class="cells num">' + String(s).split('').map(function (c, i) { return '<span class="' + (cls ? cls(i, c) : '') + '">' + c + '</span>'; }).join('') + '</div>'; };
+  /* Binary tree of {k, l, r}. cls(k, node): colour, sub(node): small text beside the box */
+  V.tree = function (root, cls, sub) {
+    var P = [], E = '', B = '', D = 0, w;
+    (function f(n, d) { if (!n) return; f(n.l, d + 1); P.push([n, d]); D = Math.max(D, d); f(n.r, d + 1); })(root, 0);
+    w = Math.min(44, 332 / Math.max(P.length, 1));
+    var X = function (n) { for (var i = 0; i < P.length; i++) if (P[i][0] === n) return [170 + (i - (P.length - 1) / 2) * w, 6 + P[i][1] * 46]; }, b = Math.min(32, w - 2);
+    P.forEach(function (p) {
+      var n = p[0], a = X(n);
+      [n.l, n.r].forEach(function (c) { if (c) { var q = X(c); E += '<line class="s-line" x1="' + a[0] + '" y1="' + (a[1] + 26) + '" x2="' + q[0] + '" y2="' + q[1] + '"/>'; } });
+      B += V.box(a[0] - b / 2, a[1], b, 26, n.k, (cls && cls(n.k, n)) || 'g0') + (sub ? t(a[0], a[1] + 38, sub(n), 'middle', 'tick') : '');
+    });
+    return V.svg(38 + D * 46 + (sub ? 10 : 0), 'Binary tree with ' + P.length + ' nodes, root ' + (root ? root.k : 'none'), E + B);
+  };
+  /* Graph with one-letter nodes. pos: {A: [x, y]}, E: [['A', 'B', w]], o: {dir: arrows, on: ['AB'], off: ['AC'], cls(k), sub(k)} */
+  V.net = function (h, pos, E, o) {
+    o = o || {}; var has = function (l, e) { return !!l && (l.indexOf(e[0] + e[1]) !== -1 || (!o.dir && l.indexOf(e[1] + e[0]) !== -1)); };
+    return V.svg(h, 'Graph: ' + E.map(function (e) { return e[0] + (o.dir ? ' to ' : ' and ') + e[1] + (e[2] == null ? '' : ' weight ' + e[2]); }).join(', '), E.map(function (e) {
+      var a = pos[e[0]], b = pos[e[1]], dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy) || 1, two = o.dir && E.some(function (f) { return f[0] === e[1] && f[1] === e[0]; }), s = two ? 6 : 0, ox = -dy / L * s, oy = dx / L * s, r = 17;
+      return '<line class="s-edge' + (has(o.on, e) ? ' on' : has(o.off, e) ? ' off' : '') + '"' + (o.dir ? ' marker-end="url(#arr)"' : '') + ' x1="' + (a[0] + dx / L * r + ox) + '" y1="' + (a[1] + dy / L * r + oy) + '" x2="' + (b[0] - dx / L * r + ox) + '" y2="' + (b[1] - dy / L * r + oy) + '"/>' + (e[2] == null ? '' : t((a[0] + b[0]) / 2 - dy / L * (11 + s), (a[1] + b[1]) / 2 + dx / L * (11 + s) + 4, String(e[2]).replace('-', '\u2212')));
+    }).join('') + Object.keys(pos).map(function (k) { var p = pos[k]; return '<circle class="' + ((o.cls && o.cls(k)) || 's-box') + '" cx="' + p[0] + '" cy="' + p[1] + '" r="16"/>' + t(p[0], p[1] + 5, k) + (o.sub ? t(p[0], p[1] + (E.some(function (e) { var q = e[0] === k ? e[1] : e[1] === k ? e[0] : null; return q && pos[q][0] === p[0] && pos[q][1] > p[1]; }) ? -20 : 28), o.sub(k), 'middle', 'tick') : ''); }).join(''));
+  };
 })(typeof globalThis !== 'undefined' ? globalThis : this);
