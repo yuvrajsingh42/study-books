@@ -24,7 +24,7 @@
     var root = el('article.mcq', null, el('p.mcq-tag', null, (opt.number ? 'Question ' + opt.number + '. ' : '') + 'Exam-style'), stem, hint, el('div.options', null, btns), check, out);
 
     function drawStem() {
-      U.fill(stem, q.passage ? el('p.passage', null, U.rich(q.passage)) : null);
+      U.fill(stem, q.passage ? el('p.passage', null, U.rich(q.passage)) : null, q.code ? el('pre.prog', { tabindex: '0' }, el('code', null, q.code)) : null);
       var p = el('p.question');
       if (!locked) { hint.textContent = ''; U.fill(p, U.rich(q.trap ? q.stem.replace(q.trap, '*' + q.trap + '*') : q.stem)); }
       else {

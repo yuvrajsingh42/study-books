@@ -130,6 +130,11 @@ code{overflow-wrap:anywhere}code,.code{font-family:ui-monospace,Menlo,Consolas,m
 .fig{background:#fff;border-radius:6px;padding:4px;width:100%;display:block;margin:.6rem auto}.fig text{fill:#17231f;font-size:11px}.fig .el{font-size:9.5px;font-weight:500}.c0{fill:#cfe2f5}.c1{fill:#fbdca0}.c2{fill:#cdebd0}.c3{fill:#f6cdc6}.c4{fill:#dfd2f2}
 .box{border-left:4px solid var(--brand);background:var(--card);border-radius:4px;padding:.7rem .9rem;margin:1rem 0}.box .lab{font-weight:700;color:var(--brand)}.res{font-weight:600}.keep>:last-child,.box>:last-child{margin-bottom:0}
 
+.prog{font-size:.88rem;line-height:1.5;padding:.6rem .5rem;margin:.6rem 0;max-height:22rem;overflow:auto;tab-size:4}.prog code{overflow-wrap:normal;white-space:pre}.ln{display:block;min-width:max-content;padding:0 .4rem;border-left:4px solid transparent}.ln.now{border-color:var(--sun);background:color-mix(in srgb,var(--sun) 28%,var(--card))}
+.screen{margin:.6rem 0;background:#10201c;color:#d8f3e6;border-radius:8px;padding:.5rem .8rem}.screen .small{color:#a5bdb4;display:block;margin:0}.screen samp{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.95rem;white-space:pre-wrap;overflow-wrap:anywhere;display:block;min-height:1.5em}
+.tracebar{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}
+.varbox{display:flex;flex-wrap:wrap;gap:.5rem;margin:.6rem 0}.varbox span{display:grid;justify-items:center;border:1.5px solid var(--soft);border-radius:8px;padding:.2rem .6rem;min-width:3rem}.varbox .new{border-color:var(--sun);background:color-mix(in srgb,var(--sun) 28%,var(--card))}.varbox small{color:var(--soft)}.varbox .new small{color:inherit}
+
 /* end of a chapter */
 .bosshead{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;flex-wrap:wrap;gap:.2rem 1.2rem;padding:.6rem 0;border-bottom:1px solid var(--line)}.clock{font-variant-numeric:tabular-nums;font-size:1.2rem}.clock.late{color:var(--bad)}
 .palette{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:.4rem;margin-bottom:1rem}.palette button{padding:0;border-color:var(--line);color:var(--ink)}.palette .seen{background:var(--good-bg);color:var(--good)}.palette [aria-current]{outline:3px solid var(--brand)}

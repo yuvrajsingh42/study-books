@@ -32,7 +32,7 @@
     function intro() {
       U.fill(box, el('p', null, d.questions.length + ' new questions in ' + total + ' minutes. Ten for each exam. You see the answers only at the end, as in the real test.'),
         el('div.scroll', { tabindex: '0' }, el('table.compare.num', null, html('<tr><th>Part</th><th>Right</th><th>Wrong</th></tr>', 'thead'), el('tbody', null, CSQ.bossParts.map(function (p) { return el('tr', null, el('td', null, p.name), el('td', null, '+' + p.right), el('td', null, p.wrong ? '\u2212' + -p.wrong : '0')); })))),
-        el('p.small', null, 'The present NABARD marking is not confirmed. This book uses one quarter off for a wrong answer. Check the notification of your year. All questions are exam-style, not from past papers.'),
+        el('p.small', null, 'NABARD takes away one quarter of the marks of a question for a wrong answer (advertisement of December 2026). In the real paper some questions carry 2 marks and some 1 mark. Here each NABARD question carries 1 mark. All questions are exam-style, not from past papers.'),
         best ? el('p', null, 'Your best result: ', el('strong', null, best.got + ' of ' + best.max + ' marks'), '.') : null,
         el('button.primary', { type: 'button', onclick: function () { run = { end: Date.now() + total * 60000, at: 0, order: d.questions.map(function (q) { return [q.id, U.shuffle([0, 1, 2, 3])]; }), ans: {} }; keep(KEY, run); play(); } }, 'Start the clock'));
     }
@@ -51,7 +51,7 @@
         var i = run.at, o = run.order[i], q = CSQ.questions[o[0]], p = partOf(i);
         box.querySelector('.bosshead span').textContent = p.name + ', +' + p.right + ' / ' + (p.wrong ? '\u2212' + -p.wrong : '0');
         U.fill(qbox, el('article.mcq', null, el('p.mcq-tag', null, 'Question ' + (i + 1) + ' of ' + run.order.length + '. Exam-style'),
-          q.passage ? el('p.passage', null, U.rich(q.passage)) : null, el('p.question', null, U.rich(q.stem)),
+          q.passage ? el('p.passage', null, U.rich(q.passage)) : null, q.code ? el('pre.prog', { tabindex: '0' }, el('code', null, q.code)) : null, el('p.question', null, U.rich(q.stem)),
           el('div.options', null, o[1].map(function (k, n) { return el('button.option', { type: 'button', 'aria-pressed': String(run.ans[q.id] === k), onclick: function () { if (run.ans[q.id] === k) delete run.ans[q.id]; else run.ans[q.id] = k; keep(KEY, run); show(); } }, el('span.letter', null, 'ABCD'[n]), el('span', null, q.options[k].t)); })),
           el('p.small', null, 'Tap the chosen answer again to leave the question empty.')),
           el('div.pager', null, i ? el('button', { type: 'button', onclick: function () { go(i - 1); } }, 'Back') : null, i < run.order.length - 1 ? el('button.primary', { type: 'button', onclick: function () { go(i + 1); } }, 'Next') : el('button.primary', { type: 'button', onclick: ask }, 'Finish the battle')));
@@ -77,7 +77,7 @@
         el('h2', null, 'Every question explained'),
         run.order.map(function (o, i) {
           var q = CSQ.questions[o[0]], k = run.ans[o[0]], ok = k != null && q.options[k].ok;
-          return el('details.review', null, el('summary', null, (i + 1) + '. ' + (k == null ? 'Empty' : ok ? 'Right' : 'Wrong') + ': ', U.rich(q.stem)), q.passage ? el('p.passage', null, U.rich(q.passage)) : null,
+          return el('details.review', null, el('summary', null, (i + 1) + '. ' + (k == null ? 'Empty' : ok ? 'Right' : 'Wrong') + ': ', U.rich(q.stem)), q.passage ? el('p.passage', null, U.rich(q.passage)) : null, q.code ? el('pre.prog', { tabindex: '0' }, el('code', null, q.code)) : null,
             el('ul.whys', null, o[1].map(function (n, z) { var x = q.options[n]; return el('li', null, el('strong', null, 'ABCD'[z] + '. ' + x.t + (x.ok ? ' (correct)' : '') + (n === k ? ' (your choice)' : '') + ' '), x.why); })));
         }));
       window.scrollTo(0, 0);
